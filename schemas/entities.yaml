@@ -1,0 +1,72 @@
+document_type: "schema_entities"
+version: "0.1.0"
+last_updated: "2025-11-26"
+domain: "personal_finance"
+tags:
+  - "schemas"
+  - "dtos"
+  - "contracts"
+
+entities:
+  Budget:
+    description: "Orçamento que agrupa transações, categorias e envelopes por contexto."
+    dto:
+      name: "BudgetDto"
+      fields:
+        id: { type: "string", required: true }
+        name: { type: "string", required: true }
+        description: { type: "string", required: false }
+        period: { type: "string", required: false, description: "Formato ISO de período, ex: 2025-01" }
+
+  Category:
+    description: "Categoria de receita ou despesa, usada para análise de gastos."
+    dto:
+      name: "CategoryDto"
+      fields:
+        id: { type: "string", required: true }
+        name: { type: "string", required: true }
+        type: { type: "string", required: true, enum: ["ESSENTIAL", "LIFESTYLE", "PRIORITY_FINANCIAL"] }
+
+  Envelope:
+    description: "Limite de gasto por categoria dentro de um orçamento e período."
+    dto:
+      name: "EnvelopeDto"
+      fields:
+        id: { type: "string", required: true }
+        budgetId: { type: "string", required: true }
+        categoryId: { type: "string", required: true }
+        period: { type: "string", required: true }
+        limitAmount: { type: "number", required: true }
+        spentAmount: { type: "number", required: false }
+        availableAmount: { type: "number", required: false }
+
+  Account:
+    description: "Conta onde o dinheiro está fisicamente (corrente, poupança, carteira, etc.)."
+    dto:
+      name: "AccountDto"
+      fields:
+        id: { type: "string", required: true }
+        name: { type: "string", required: true }
+        type: { type: "string", required: true, enum: ["CHECKING", "SAVINGS", "CASH", "DIGITAL_WALLET", "OTHER"] }
+        initialBalance: { type: "number", required: true }
+        currentBalance: { type: "number", required: false }
+
+  Transaction:
+    description: "Registro de entrada, saída ou transferência de dinheiro."
+    dto:
+      name: "TransactionDto"
+      fields:
+        id: { type: "string", required: true }
+        budgetId: { type: "string", required: true }
+        categoryId: { type: "string", required: true }
+        accountFromId: { type: "string", required: false }
+        accountToId: { type: "string", required: false }
+        type: { type: "string", required: true, enum: ["INCOME", "EXPENSE", "TRANSFER"] }
+        amount: { type: "number", required: true }
+        date: { type: "string", required: true, description: "ISO 8601 date" }
+        status: { type: "string", required: true, enum: ["SCHEDULED", "COMPLETED", "LATE", "CANCELED"] }
+        description: { type: "string", required: false }
+
+ai_context: "DTO/entity contracts for the simplified financial control system; used by both frontend and backend."
+
+
