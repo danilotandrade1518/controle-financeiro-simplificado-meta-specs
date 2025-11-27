@@ -34,7 +34,7 @@ O **Controle Financeiro Simplificado** é uma plataforma de gestão financeira p
 - **Núcleo financeiro completo:** orçamentos, categorias, envelopes, transações e contas funcionando de ponta a ponta.  
 - **Controle visual:** o usuário enxerga rapidamente limites, gastos e saldos.  
 - **Planejamento temporal:** transações passadas, presentes e futuras em um único fluxo.  
-- **Base para evolução:** a arquitetura e os conceitos são pensados para crescer no futuro (cartões, metas, compartilhamento etc.).
+- **Base para evolução:** a arquitetura e os conceitos são pensados para crescer no futuro.
 
 ---
 
@@ -64,8 +64,6 @@ O **Controle Financeiro Simplificado** entrega um conjunto enxuto de funcionalid
 - Definir categorias e limites (envelopes)  
 - Registrar e planejar transações ao longo do tempo  
 - Acompanhar saldos por conta  
-
-Ele serve como **base estruturada**, otimizada para IA/RAG, sobre a qual versões futuras podem adicionar metas, cartões, compartilhamento e outros módulos avançados.
 
 ---
 

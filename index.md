@@ -21,8 +21,6 @@ Este repositório define a documentação de **produto** e **técnica** para um 
 - Transações (passado, presente, futuro)  
 - Contas  
 
-> **Importante:** Não há gestão de cartões de crédito, faturas ou funcionalidades de colaboração/compartilhamento nesta versão.
-
 ---
 
 ## 🧭 Navegação Principal

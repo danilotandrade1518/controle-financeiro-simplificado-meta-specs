@@ -124,20 +124,6 @@ Módulo para cadastrar e acompanhar **contas** onde o dinheiro está fisicamente
 ## 🎯 Critérios de Priorização
 
 - **Essencial para uso real:** Sem essas funcionalidades, o usuário não consegue usar o sistema de forma minimamente útil.  
-- **Baixa complexidade comparado a versões futuras:** São blocos que podem ser implementados sem dependências em metas, cartões ou colaboração.  
-- **Base para crescimento:** Toda funcionalidade futura (metas, cartões, compartilhamento) parte desse núcleo financeiro.  
-
----
-
-## 🚦 Escopo Deliberadamente Fora do Núcleo
-
-As funcionalidades abaixo **não fazem parte** desta versão simplificada, mas são candidatas naturais para versões futuras:
-
-- Sistema de **metas SMART**.  
-- **Cartões de crédito** e **faturas**.  
-- **Compartilhamento familiar** e colaboração.  
-- **Onboarding orientado a objetivos**.  
-- **Relatórios avançados**, gamificação, conteúdo educativo e integrações bancárias.  
 
 ---
 
@@ -154,7 +140,7 @@ tags:
   - "budgets"
   - "transactions"
   - "accounts"
-ai_context: "Description of the core features included in the simplified financial control system, explicitly excluding cards, goals and sharing"
+ai_context: "Description of the core features included in the simplified financial control system"
 related_docs:
   - "core-concepts.md"
   - "product-vision/use-cases.md"

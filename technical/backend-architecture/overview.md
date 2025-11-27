@@ -125,8 +125,6 @@ O backend segue os princípios de **Clean Architecture** combinado com **Domain-
 - Status: SCHEDULED, COMPLETED, LATE, CANCELED
 - Suporta transações agendadas e retroativas
 
-> **Nota**: O código também implementa `Goal` (Metas) e `CreditCard`/`CreditCardBill` (Cartões de Crédito), mas essas funcionalidades **não estão no escopo da versão simplificada** documentada aqui.  
-
 ---
 
 ## 🧠 Metadados Estruturados para IA/RAG

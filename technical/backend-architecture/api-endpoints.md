@@ -176,7 +176,7 @@ A API segue o padrão **CQRS** (Command Query Responsibility Segregation), separ
 
 - `POST /transaction/create-transaction`
   - Cria nova transação
-  - Body: `{ description, amount, type, transactionDate, categoryId, budgetId, accountId, status?, creditCardId? }`
+  - Body: `{ description, amount, type, transactionDate, categoryId, budgetId, accountId, status? }`
   - Status padrão: SCHEDULED
   - Requer autorização no orçamento
 

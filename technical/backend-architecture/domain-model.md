@@ -121,7 +121,6 @@ tags:
 - `budgetId` (EntityId)
 - `accountId` (EntityId) - Conta principal (origem para EXPENSE, destino para INCOME)
 - `status` (TransactionStatus) - SCHEDULED, COMPLETED, LATE, CANCELED
-- `creditCardId` (EntityId, opcional) - Para transações de cartão
 - `cancellationReason` (CancellationReason, opcional)
 - `cancelledAt` (Date, opcional)
 - `createdAt`, `updatedAt`
@@ -204,10 +203,6 @@ Serviços de domínio para operações que envolvem múltiplos agregados:
 
 - **TransferBetweenAccountsDomainService**: Orquestra transferências entre contas
 - **TransferBetweenEnvelopesService**: Orquestra transferências entre envelopes
-- **PayCreditCardBillDomainService**: Processa pagamento de fatura de cartão
-- **GoalReservationDomainService**: Gerencia reservas de valores para metas
-
-> **Nota**: Alguns domain services (como `PayCreditCardBillDomainService` e `GoalReservationDomainService`) referem-se a funcionalidades que não estão no escopo simplificado desta versão.  
 
 ---
 
