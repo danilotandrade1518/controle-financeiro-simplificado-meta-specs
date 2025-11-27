@@ -27,7 +27,6 @@ São focadas em entregar o essencial:
 - Registrar e projetar **transações**  
 - Controlar onde o dinheiro está via **contas**  
 
-> Não há, nesta versão, metas SMART, cartões de crédito, faturas, compartilhamento familiar ou gamificação.
 
 ---
 

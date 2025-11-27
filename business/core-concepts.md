@@ -91,10 +91,12 @@ tags:
 - Cada conta possui:
   - Saldo atual  
   - Histórico de transações que movimentaram essa conta  
+  - Vinculação a um orçamento
 - Regras principais:
   - Toda transação deve indicar **pelo menos uma conta** (origem ou destino).  
-  - Transferências movem saldo entre contas.  
-  - A soma dos saldos das contas representa o **patrimônio financeiro monitorado** pelo sistema.  
+  - Transferências movem saldo entre contas (mesmo orçamento).  
+  - A soma dos saldos das contas representa o **patrimônio financeiro monitorado** pelo sistema.
+  - Permite reconciliação manual quando há divergências com extratos bancários.
 
 ---
 

@@ -27,32 +27,67 @@ tags:
 
 ## 🧮 Backend
 
-- **Linguagem/Runtime:** Node.js com TypeScript
-- **Banco de Dados:** PostgreSQL (relacional, adequado ao domínio financeiro)  
-- **Estilo de API:** REST JSON simples, focado em recursos do núcleo financeiro:
-  - `/budgets`
-  - `/categories`
-  - `/envelopes`
-  - `/transactions`
-  - `/accounts`  
+- **Linguagem/Runtime:** Node.js com TypeScript (strict mode)
+- **Framework HTTP:** Express 5.x
+- **Banco de Dados:** PostgreSQL (relacional, adequado ao domínio financeiro)
+- **ORM/Migrations:** node-pg-migrate para migrações
+- **Arquitetura:** Clean Architecture + DDD + CQRS
+- **Validação:** Zod para validação de DTOs
+- **Documentação API:** Swagger/OpenAPI (swagger-ui-express)
+- **Observabilidade:**
+  - Azure Application Insights (opcional)
+  - Prometheus metrics (prom-client)
+  - Logging estruturado
+- **Estilo de API:** REST JSON com separação CQRS:
+  - **Mutations (Commands):** POST, PUT, DELETE
+  - **Queries (Read):** GET otimizado
+  - Recursos do núcleo financeiro:
+    - `/budgets`
+    - `/categories`
+    - `/envelopes`
+    - `/transactions`
+    - `/accounts`
 
 ---
 
 ## 📦 Comunicação Frontend ↔ Backend
 
 - **Formato:** JSON sobre HTTP/HTTPS  
-- **Autenticação:** Bearer Token (JWT) ou provedor gerenciado (ex: Firebase Auth) em camada fina  
-- **Contratos:** DTOs versionados e documentados em `schemas/entities.yaml`  
+- **Autenticação:** JWT via Firebase Authentication (SPA flow)
+  - Validação via JWKS URI
+  - Middleware de autenticação global (opcional via env)
+  - Autorização baseada em orçamento (BudgetAuthorizationService)
+- **Contratos:** DTOs versionados e documentados em `schemas/entities.yaml`
+- **CORS:** Configurado para permitir requisições do frontend  
 
 ---
 
 ## 🧪 Testes
 
-- Frontend:
-  - Testes unitários de componentes e serviços  
-- Backend:
-  - Testes de unidade para regras de domínio (orçamentos, envelopes, transações, contas)  
-  - Testes de integração básicos por endpoint crítico  
+- **Frontend:**
+  - Testes unitários de componentes e serviços
+  
+- **Backend:**
+  - **Testes Unitários** (`.spec.ts`):
+    - Agregados de domínio (regras de negócio)
+    - Value Objects
+    - Use Cases
+    - Query Handlers
+    - Domain Services
+  - **Testes de Integração** (`.test.ts`):
+    - Composition Roots
+    - Repositórios
+    - DAOs
+    - Fluxos end-to-end por agregado
+  - **Testes E2E** (`.e2e.test.ts`):
+    - Endpoints HTTP completos
+    - Autenticação e autorização
+    - Fluxos de negócio completos
+  - **Ferramentas:**
+    - Jest como framework de testes
+    - Testcontainers para PostgreSQL em testes
+    - Supertest para testes HTTP
+    - Cobertura de código via Jest  
 
 ---
 

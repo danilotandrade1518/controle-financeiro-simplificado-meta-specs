@@ -15,97 +15,203 @@ tags:
 
 ---
 
-## Orçamentos (`/budgets`)
+## 🔄 Estrutura CQRS
+
+A API segue o padrão **CQRS** (Command Query Responsibility Segregation), separando operações de escrita (mutations) e leitura (queries):
+
+- **Mutations (Commands)**: Endpoints POST para criar, atualizar e deletar
+- **Queries**: Endpoints GET otimizados para leitura
+
+---
+
+## 📝 Orçamentos (Budget)
+
+### Queries (Leitura)
 
 - `GET /budgets`
-  - Lista orçamentos do usuário autenticado.  
+  - Lista orçamentos do usuário autenticado
+  - Retorna: Array de orçamentos com informações básicas
 
-- `POST /budgets`
-  - Cria um novo orçamento.  
+- `GET /budget/:budgetId/overview`
+  - Visão geral de um orçamento específico
+  - Inclui: resumo de envelopes, transações, saldos
+  - Requer autorização (usuário deve ser owner ou participante)
 
-- `GET /budgets/{id}`
-  - Detalhes de um orçamento, incluindo envelopes agregados (opcional).  
+### Mutations (Escrita)
 
-- `PUT /budgets/{id}`
-  - Atualiza atributos básicos (nome, descrição, status).  
+- `POST /budget/create-budget`
+  - Cria um novo orçamento
+  - Body: `{ name, ownerId, participantIds?, type? }`
+  - Tipos: PERSONAL, SHARED
 
-- `DELETE /budgets/{id}`
-  - Arquiva ou remove um orçamento (regra de negócio a definir).  
+- `POST /budget/update-budget`
+  - Atualiza atributos básicos (nome)
+  - Body: `{ budgetId, name }`
+  - Requer autorização
+
+- `POST /budget/delete-budget`
+  - Soft delete de um orçamento
+  - Body: `{ budgetId }`
+  - Requer autorização
+
+- `POST /budget/add-participant`
+  - Adiciona participante a orçamento SHARED
+  - Body: `{ budgetId, participantId }`
+  - Requer autorização
+
+- `POST /budget/remove-participant`
+  - Remove participante de orçamento SHARED
+  - Body: `{ budgetId, participantId }`
+  - Requer autorização (não pode remover owner)
 
 ---
 
-## Categorias (`/categories`)
+## 🗂️ Categorias (Category)
+
+### Queries (Leitura)
 
 - `GET /categories`
-  - Lista categorias disponíveis (globais e/ou por orçamento).  
+  - Lista categorias disponíveis (globais)
+  - Retorna: Array de categorias com tipo (ESSENTIAL, LIFESTYLE, PRIORITY_FINANCIAL)
 
-- `POST /categories`
-  - Cria nova categoria.  
+### Mutations (Escrita)
 
-- `PUT /categories/{id}`
-  - Atualiza nome/tipo da categoria.  
+- `POST /category/create-category`
+  - Cria nova categoria
+  - Body: `{ name, type }`
 
-- `DELETE /categories/{id}`
-  - Remove categoria, com regras de migração de transações se necessário.  
+- `POST /category/update-category`
+  - Atualiza nome/tipo da categoria
+  - Body: `{ categoryId, name?, type? }`
 
----
-
-## Envelopes (`/envelopes`)
-
-- `GET /envelopes?budgetId={budgetId}&period={period}`
-  - Lista envelopes de um orçamento em determinado período.  
-
-- `POST /envelopes`
-  - Cria um novo envelope (categoria + limite + período).  
-
-- `PUT /envelopes/{id}`
-  - Atualiza limite ou período do envelope.  
-
-- `DELETE /envelopes/{id}`
-  - Remove envelope (decisão de como tratar histórico de transações).  
+- `POST /category/delete-category`
+  - Soft delete de categoria
+  - Body: `{ categoryId }`
+  - Valida se categoria está em uso (transações ou envelopes)
 
 ---
 
-## Contas (`/accounts`)
+## 💰 Envelopes (Envelope)
 
-- `GET /accounts`
-  - Lista contas do usuário.  
+### Queries (Leitura)
 
-- `POST /accounts`
-  - Cadastra nova conta com saldo inicial.  
+- `GET /envelopes?budgetId={budgetId}`
+  - Lista envelopes de um orçamento
+  - Retorna: Array de envelopes com limite, saldo atual e disponível
+  - Requer autorização no orçamento
 
-- `GET /accounts/{id}`
-  - Detalhes da conta e, opcionalmente, resumo das transações ligadas a ela.  
+### Mutations (Escrita)
 
-- `PUT /accounts/{id}`
-  - Atualiza nome, tipo ou dados cadastrais.  
+- `POST /envelope/create-envelope`
+  - Cria um novo envelope
+  - Body: `{ name, monthlyLimit, budgetId, categoryId }`
+  - Requer autorização no orçamento
 
-- `DELETE /accounts/{id}`
-  - Remove conta (regra de negócio de migração/transações a definir).  
+- `POST /envelope/update-envelope`
+  - Atualiza nome ou limite do envelope
+  - Body: `{ envelopeId, name?, monthlyLimit? }`
+  - Requer autorização no orçamento
+
+- `POST /envelope/delete-envelope`
+  - Soft delete de envelope
+  - Body: `{ envelopeId }`
+  - Requer autorização no orçamento
 
 ---
 
-## Transações (`/transactions`)
+## 🏦 Contas (Account)
 
-- `GET /transactions?budgetId=&accountId=&from=&to=&status=&type=`
-  - Lista transações com filtros por:
-    - Orçamento  
-    - Conta  
-    - Período de datas  
-    - Status  
-    - Tipo (INCOME, EXPENSE, TRANSFER)  
+### Queries (Leitura)
 
-- `POST /transactions`
-  - Cria nova transação.  
+- `GET /accounts?budgetId={budgetId}`
+  - Lista contas de um orçamento
+  - Retorna: Array de contas com saldo atual
+  - Requer autorização no orçamento
 
-- `GET /transactions/{id}`
-  - Detalha uma transação específica.  
+### Mutations (Escrita)
 
-- `PUT /transactions/{id}`
-  - Atualiza dados da transação (data, valor, status etc.).  
+- `POST /account/create-account`
+  - Cadastra nova conta com saldo inicial
+  - Body: `{ name, type, initialBalance, budgetId }`
+  - Tipos: CHECKING, SAVINGS, CASH, DIGITAL_WALLET, OTHER
+  - Requer autorização no orçamento
 
-- `DELETE /transactions/{id}`
-  - Cancela ou remove transação (regra a definir conforme tipo/status).  
+- `POST /account/update-account`
+  - Atualiza nome ou tipo da conta
+  - Body: `{ accountId, name?, type? }`
+  - Requer autorização no orçamento
+
+- `POST /account/reconcile-account`
+  - Reconcilia saldo da conta (ajuste manual)
+  - Body: `{ accountId, amount, justification }`
+  - Requer autorização no orçamento
+
+- `POST /account/transfer-between-accounts`
+  - Transfere saldo entre contas do mesmo orçamento
+  - Body: `{ fromAccountId, toAccountId, amount }`
+  - Requer autorização no orçamento
+
+- `POST /account/delete-account`
+  - Soft delete de conta
+  - Body: `{ accountId }`
+  - Valida dependências (transações)
+  - Requer autorização no orçamento
+
+---
+
+## 💸 Transações (Transaction)
+
+### Queries (Leitura)
+
+- `GET /transactions?budgetId={budgetId}&accountId={accountId}&from={date}&to={date}&status={status}&type={type}`
+  - Lista transações com filtros:
+    - `budgetId`: Orçamento
+    - `accountId`: Conta
+    - `from`, `to`: Período de datas
+    - `status`: SCHEDULED, COMPLETED, LATE, CANCELED
+    - `type`: INCOME, EXPENSE, TRANSFER
+  - Requer autorização no orçamento
+
+### Mutations (Escrita)
+
+- `POST /transaction/create-transaction`
+  - Cria nova transação
+  - Body: `{ description, amount, type, transactionDate, categoryId, budgetId, accountId, status?, creditCardId? }`
+  - Status padrão: SCHEDULED
+  - Requer autorização no orçamento
+
+- `POST /transaction/update-transaction`
+  - Atualiza dados da transação (apenas se SCHEDULED)
+  - Body: `{ transactionId, description?, amount?, type?, accountId?, categoryId?, transactionDate? }`
+  - Requer autorização no orçamento
+
+- `POST /transaction/execute-transaction`
+  - Marca transação como COMPLETED e atualiza saldos
+  - Body: `{ transactionId }`
+  - Requer autorização no orçamento
+
+- `POST /transaction/cancel-transaction`
+  - Cancela transação agendada
+  - Body: `{ transactionId, reason }`
+  - Requer autorização no orçamento
+
+- `POST /transaction/delete-transaction`
+  - Soft delete de transação
+  - Body: `{ transactionId }`
+  - Requer autorização no orçamento
+
+---
+
+## 🔐 Autenticação e Autorização
+
+- **Autenticação**: JWT via Firebase Authentication
+  - Header: `Authorization: Bearer <token>`
+  - Middleware global valida token (opcional via `AUTH_REQUIRED` env)
+
+- **Autorização**: Baseada em orçamento
+  - Usuário deve ser owner ou participante do orçamento
+  - Middleware `budget-access-middleware` valida acesso
+  - Endpoint `/me` retorna informações do usuário autenticado  
 
 ---
 

@@ -21,6 +21,7 @@ Este diretório descreve como o backend do **Controle Financeiro Simplificado** 
 - [Visão Geral (`overview.md`)](overview.md)
 - [Modelo de Domínio (`domain-model.md`)](domain-model.md)
 - [Endpoints de API (`api-endpoints.md`)](api-endpoints.md)
+- [Exemplos de Implementação (`implementation-examples.md`)](implementation-examples.md)
 
 ---
 
@@ -39,6 +40,7 @@ related_docs:
   - "overview.md"
   - "domain-model.md"
   - "api-endpoints.md"
+  - "implementation-examples.md"
 last_updated: "2025-11-26"
 ```
 
